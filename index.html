@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fairshare · split group expenses, settle up in the fewest payments</title>
+  <meta name="description" content="Track shared costs for a trip, flat or dinner, then settle up with the fewest payments. No sign-up; the link is the ledger.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>fairshare</h1>
+      <p>Split costs for trips, flats and dinners, then settle up with the fewest payments. No sign-up: <strong>the link is the ledger</strong>.</p>
+    </div>
+    <div class="ledger-meta">
+      <input id="ledger-name" placeholder="Name this ledger (e.g. Lisbon trip)" maxlength="60" aria-label="Ledger name">
+      <select id="currency" aria-label="Currency">
+        <option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>NZD</option>
+        <option>CHF</option><option>JPY</option><option>INR</option><option>SEK</option><option>NOK</option><option>DKK</option>
+        <option>PLN</option><option>BRL</option><option>MXN</option><option>ZAR</option><option>SGD</option><option>HKD</option>
+      </select>
+      <button id="share">Copy link</button>
+      <button id="csv" class="ghost">Export CSV</button>
+      <button id="reset" class="ghost">New</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section class="card">
+        <h2>People</h2>
+        <ul id="people" class="chips"></ul>
+        <form id="add-person" class="inline">
+          <input id="person-name" placeholder="Add a person" maxlength="40" required aria-label="Person name">
+          <button>Add</button>
+        </form>
+      </section>
+
+      <section class="card" id="expense-card">
+        <h2>Add expense</h2>
+        <form id="add-expense" class="expense-form">
+          <label class="wide">What for <input id="desc" placeholder="Groceries, taxi, hotel…" maxlength="120" required></label>
+          <label>Amount <input id="amount" inputmode="decimal" placeholder="0.00" required></label>
+          <label>Date <input id="date" type="date"></label>
+          <label class="wide">Paid by <select id="payer"></select></label>
+          <fieldset class="wide">
+            <legend>Split between <button type="button" id="toggle-shares" class="link">use shares</button></legend>
+            <div id="split"></div>
+          </fieldset>
+          <button class="wide">Add expense</button>
+        </form>
+        <p id="form-error" class="error" role="alert"></p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card">
+        <h2>Settle up</h2>
+        <ul id="transfers" class="transfers"></ul>
+      </section>
+      <section class="card">
+        <h2>Balances <span id="total" class="sub"></span></h2>
+        <ul id="balances" class="balances"></ul>
+      </section>
+      <section class="card">
+        <h2>Expenses</h2>
+        <ul id="expenses" class="expenses"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Data lives in your browser and in the link you share. There is no server, so anyone with the link can see and edit their own copy.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
