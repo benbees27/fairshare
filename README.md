@@ -1,4 +1,5 @@
 # fairshare
+**Live: [https://benbees27.github.io/fairshare/](https://benbees27.github.io/fairshare/)**
 
 Split shared costs for a trip, flat or dinner, then settle up with the fewest payments. No sign-up and no server: **the link is the ledger**.
 
